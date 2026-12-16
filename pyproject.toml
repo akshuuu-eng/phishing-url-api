@@ -1,0 +1,26 @@
+[project]
+name = "phishing-url-api"
+version = "1.0.0"
+description = "FastAPI service for detecting phishing URLs using TF-IDF and a Keras neural network."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "tensorflow-cpu; sys_platform == 'linux'",
+    "tensorflow; sys_platform != 'linux'",
+    "scikit-learn",
+    "numpy",
+    "pydantic>=2.0",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "httpx",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
